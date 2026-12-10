@@ -20,3 +20,6 @@ modules:
   - type: script
     scripts:
       - brisa-setup.sh
+
+  # Configura a verificação da assinatura (chave em cosign.pub)
+  - type: signing
