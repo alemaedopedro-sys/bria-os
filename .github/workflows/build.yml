@@ -1,0 +1,32 @@
+name: compilar-brisa-os
+on:
+  schedule:
+    - cron: "00 06 * * *" # recompila todo dia com as atualizações do Bazzite
+  push:
+    paths-ignore:
+      - "**.md"
+  workflow_dispatch: # botão "Run workflow" no GitHub
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  bluebuild:
+    name: Compilar imagem
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        recipe:
+          - recipe.yml
+    steps:
+      - name: Compilar Brisa OS
+        uses: blue-build/github-action@v1.13
+        with:
+          recipe: ${{ matrix.recipe }}
+          registry_token: ${{ github.token }}
+          pr_event_number: ${{ github.event.number }}
+          maximize_build_space: true

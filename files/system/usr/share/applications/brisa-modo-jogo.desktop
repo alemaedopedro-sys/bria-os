@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Modo Jogo
+Comment=Liga ou desliga o desempenho máximo
+Exec=/usr/bin/brisa-modo-jogo
+Icon=input-gaming
+Categories=Game;Utility;

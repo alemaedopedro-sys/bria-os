@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Liga/desliga o modo de desempenho máximo (processador sem economia de energia).
+atual=$(powerprofilesctl get 2>/dev/null || echo desconhecido)
+if [ "$atual" = "performance" ]; then
+  powerprofilesctl set balanced && msg="Modo jogo DESLIGADO (equilibrado)"
+else
+  powerprofilesctl set performance && msg="Modo jogo LIGADO (desempenho máximo)"
+fi
+notify-send -i input-gaming "Brisa OS" "${msg:-Não foi possível trocar o perfil}" 2>/dev/null || echo "$msg"

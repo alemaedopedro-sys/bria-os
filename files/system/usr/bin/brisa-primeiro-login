@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Aplica o visual do Brisa OS uma única vez, no primeiro login de cada usuário.
+MARCA="$HOME/.config/brisa-visual-aplicado"
+[ -f "$MARCA" ] && exit 0
+sleep 5
+plasma-apply-colorscheme BreezeDark >/dev/null 2>&1 || true
+plasma-apply-wallpaperimage /usr/share/wallpapers/Brisa >/dev/null 2>&1 || true
+mkdir -p "$HOME/.config" && touch "$MARCA"

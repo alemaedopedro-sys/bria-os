@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Diagnóstico: confere se o hardware do notebook está funcionando no Brisa OS.
+ok(){ printf '  \e[32m[OK]\e[0m %s\n' "$1"; }
+ruim(){ printf '  \e[31m[FALHA]\e[0m %s\n' "$1"; }
+echo "== Brisa OS - teste de hardware =="
+grep -q PRETTY_NAME=\"Brisa /usr/lib/os-release && ok "Sistema: Brisa OS" || ruim "Não está rodando a imagem Brisa"
+if nvidia-smi >/dev/null 2>&1; then ok "Placa NVIDIA: $(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader)"
+else ruim "Driver NVIDIA não carregou (o jogo vai usar a Intel, mais lento)"; fi
+if command -v vulkaninfo >/dev/null && vulkaninfo --summary 2>/dev/null | grep -qi nvidia; then ok "Vulkan na NVIDIA (o CS2 usa Vulkan)"
+else ruim "Vulkan não enxerga a NVIDIA"; fi
+nmcli -t -f TYPE,STATE device 2>/dev/null | grep -q '^wifi:connected' && ok "Wi-Fi conectado" || ruim "Wi-Fi não conectado"
+pactl info >/dev/null 2>&1 && ok "Som (PipeWire) ativo" || ruim "Som não respondeu"
+command -v steam >/dev/null && ok "Steam instalada" || ruim "Steam não encontrada"
+command -v gamemoderun >/dev/null && ok "GameMode disponível" || ruim "GameMode ausente"
+echo "  Perfil de energia: $(powerprofilesctl get 2>/dev/null || echo ?)"
+echo "  RAM livre: $(free -h | awk '/Mem:/{print $7}')"
+echo
+echo "Opções de inicialização para o CS2 (Steam > CS2 > Propriedades):"
+cat /usr/share/brisa/cs2-opcoes.txt

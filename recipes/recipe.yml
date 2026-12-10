@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# A imagem sai em ghcr.io/<seu-usuario-github>/brisa-os
+name: brisa-os
+description: Brisa OS - sistema gamer limpo e moderno, baseado no Bazzite
+
+# bazzite-nvidia = driver NVIDIA proprietário, que ainda cobre a GeForce 930MX (Maxwell).
+# (bazzite-nvidia-open só serve para GTX 16xx/RTX, NÃO use nesse notebook.)
+base-image: ghcr.io/ublue-os/bazzite-nvidia
+image-version: stable
+
+modules:
+  # Copia files/system/* para a raiz do sistema (scripts, tema, papel de parede)
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  # Ajusta permissões e a identidade do sistema
+  - type: script
+    scripts:
+      - brisa-setup.sh
