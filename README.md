@@ -54,6 +54,11 @@ Você precisa de:
    rpm-ostree rebase ostree-unverified-registry:ghcr.io/alemaedopedro-sys/brisa-os:latest
    systemctl reboot
    ```
+   Depois de reiniciar, troque para a versão assinada, que confere a chave em toda atualização:
+   ```
+   rpm-ostree rebase ostree-image-signed:docker://ghcr.io/alemaedopedro-sys/brisa-os:latest
+   systemctl reboot
+   ```
 6. Depois de reiniciar, rode `brisa-teste`. Todos os itens devem aparecer como `[OK]`.
 7. Instale o CS2 pela Steam e cole em *Propriedades > Opções de inicialização* a linha que o `brisa-teste` mostrou.
    Ligue o app **Modo Jogo** antes de jogar.
